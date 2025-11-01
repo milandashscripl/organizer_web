@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Organizer Dashboard</title>
+  <!-- <link rel="stylesheet" href="../css/dashboard.css"> -->
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Organizer</div>
+    <div class="nav-right">
+      <button id="profileBtn" class="profile-btn">
+        <img src="../images/default-avatar.png" alt="Profile" id="profileImage">
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <ul>
+      <li><a href="#">🏠 Dashboard</a></li>
+      <li><a href="#">👥 Friends</a></li>
+      <li><a href="#">📨 Requests</a></li>
+      <li><a href="profile.html">👤 Profile</a></li>
+     <li><a href="#logout" id="logoutLink">🚪 Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <section class="card">
+      <h2>Your Info</h2>
+      <div id="userInfo"></div>
+    </section>
+
+    <section class="card">
+<h2>Your Friends</h2>
+<div id="friendsList" class="friends-container"></div>
+</section>
+
+
+<section class="card">
+<h2>Friend Requests</h2>
+<div id="requestsList" class="requests-container"></div>
+</section>
+
+
+<section class="card">
+<h2>Friend Suggestions</h2>
+<div id="suggestionsList" class="suggestions-container"></div>
+</section>
+
+  </main>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+
+  <style>
+    /* Base (Upgraded Modern Premium UI) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  background: linear-gradient(135deg, #0d0d0d, #2d1e0f, #000000);
+  color: #FFD700;
+  min-height: 100vh;
+  overflow-x: hidden;
+  backdrop-filter: blur(6px);
+}
+
+/* Smooth Animations */
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeIn {
+  to {opacity: 1; transform: translateY(0);} }
+
+/* Navbar */ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  background: linear-gradient(to bottom right, #3E2A1C, #000000);
+  color: #FFD700;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 250px;
+  right: 0;
+  height: 70px;
+  background: rgba(28, 28, 28, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.profile-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 50%;
+  overflow: hidden;
+  width: 45px;
+  height: 45px;
+}
+
+.profile-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid #FFD700;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.profile-btn:hover img {
+  transform: scale(1.1);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: rgba(28, 28, 28, 0.95);
+  height: 100vh;
+  padding-top: 80px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.5);
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 15px 30px;
+}
+
+.sidebar ul li a {
+  color: #FFD700;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  background: #A0522D;
+  color: white;
+  transform: translateX(8px);
+}
+
+/* Main Content Modern Look */
+.main-content {
+  margin-left: 250px;
+  margin-top: 90px;
+  padding: 30px;
+  width: calc(100% - 250px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 30px;
+  overflow-y: auto;
+}
+
+/* Glass Cards */
+.card {
+  background: rgba(20, 20, 20, 0.75);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  backdrop-filter: blur(10px);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  transition: 0.25s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+}
+
+.card h2 {
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #FFD700;
+  border-bottom: 1px solid rgba(255,215,0,0.2);
+  padding-bottom: 8px;
+}
+
+/* User List Style */
+.friends-container,
+.requests-container,
+.suggestions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* User Row Card */
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.user-card:hover {
+  background: rgba(255,215,0,0.12);
+  transform: translateY(-2px);
+}
+
+/* Avatar */
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #FFD700;
+  object-fit: cover;
+}
+
+/* Name + Info */
+.user-info h4 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.user-info small {
+  font-size: .78rem;
+  opacity: .75;
+}
+
+/* Buttons */
+.action-btn {
+  padding: 6px 12px;
+  font-size: .78rem;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  color: black;
+  background: #FFD700;
+  transition: .25s;
+}
+
+.action-btn:hover {
+  background: #e2b500;
+}
+
+.reject-btn {
+  border: 1px solid #FFD700;
+  background: transparent;
+  color: #FFD700;
+}
+
+.reject-btn:hover {
+  background: rgba(255,215,0,0.2);
+}
+
+
+/* Avatar */
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #FFD700;
+  object-fit: cover;
+}
+
+/* Name + subtitle */
+.user-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: .95rem;
+  font-weight: 500;
+  color: #FFD700;
+}
+
+.user-sub {
+  font-size: .78rem;
+  color: #bfa65c;
+}
+
+/* Buttons */
+.actions button {
+  margin-left: 8px;
+}
+
+.btn {
+  background: #FFD700;
+  color: #000;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .8rem;
+  transition: .25s;
+}
+.btn:hover {
+  background: #d7b200;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #FFD700;
+  border: 1px solid #FFD700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .8rem;
+}
+.btn-secondary:hover {
+  background: rgba(255,215,0,0.2);
+}
+
+/* Empty text */
+.empty {
+  text-align: center;
+  opacity: .7;
+  padding: 10px;
+}
+
+.li{
+  display: flex;
+  border-top: 1px solid #ffd90057;
+  border-bottom: 1px solid #ffd90057;
+  flex-direction: column;
+  gap: 15px;
+  padding: 30px 0;
+}
+  </style>
+</body>
+</html>

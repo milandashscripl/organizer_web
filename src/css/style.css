@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #2e1a10, #000000 80%);
+  color: #f9d67a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+a{
+  text-decoration: none;
+}
+.card {
+  background: rgba(15, 15, 15, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 40px 35px;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+h2 {
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #ffd700;
+}
+
+p {
+  margin-bottom: 25px;
+  color: #c1a57b;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #7a5b3e;
+  border-radius: 10px;
+  background-color: rgba(20, 20, 20, 0.95);
+  color: #ffd700;
+  font-size: 15px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 5px #ffd700;
+}
+
+.upload-label {
+  text-align: left;
+  display: block;
+  color: #c1a57b;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.btn {
+  width: 100%;
+  background: linear-gradient(45deg, #b8860b, #a0522d);
+  border: none;
+  padding: 12px;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: linear-gradient(45deg, #daa520, #8b4513);
+}
+
+.hidden {
+  display: none;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: #c1a57b;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #555;
+}
+.divider:not(:empty)::before {
+  margin-right: .5em;
+}
+.divider:not(:empty)::after {
+  margin-left: .5em;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #222;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  gap: 10px;
+  padding: 12px;
+  transition: 0.3s;
+}
+.google-btn img {
+  width: 22px;
+}
+.google-btn:hover {
+  background: #f0f0f0;
+}
+
+@media (max-width: 500px) {
+  .card {
+    padding: 30px 20px;
+  }
+}
